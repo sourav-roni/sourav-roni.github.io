@@ -35,7 +35,7 @@
                 <!-- <a href="mailto:spal9@wisc.edu">Email</a> &nbsp/&nbsp -->
                 <a href="https://twitter.com/souravroni1">Twitter</a>&nbsp/&nbsp
                 <a href="https://github.com/sourav-roni"> GitHub </a> &nbsp/&nbsp
-                <!-- <a href="data/resume.pdf"> Resume </a> &nbsp/&nbsp -->
+                <a href="data/resume.pdf">Resume</a> &nbsp/&nbsp
                 <a href="https://scholar.google.co.in/citations?hl=en&user=672qcz0AAAAJ">Google Scholar</a> &nbsp/&nbsp
                 <a href="https://www.linkedin.com/in/souravpalkgp/"> LinkedIn </a>
               </p>
@@ -71,6 +71,9 @@
             <tr>
             <td style="padding:20px;width:100%;vertical-align:middle">
               <heading>Recent Updates:</heading>
+              <p>
+                <b>Dec 26:</b> <em>Our work on Co-evolving grader and solver agents got accepted to <a href="https://iclr.cc/">ICLR 2027</a></em>!
+              </p>
               <p>
                 <b>Feb 26:</b> <em> Joined <a href="https://www.microsoft.com/en-us/research/people/palsourav/">Microsoft</a> as a Senior Applied Scientist</em>!
               </p>
@@ -112,6 +115,34 @@
 
         <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
+          <tr onmouseout="duet_stop()" onmouseover="duet_start()">
+            <td style="padding:20px;width:25%;vertical-align:middle">
+              <div class="one">
+                <div class="two" id="duet_image" style="opacity:0;"><img src="images/duet-hover.png" alt="Examples of solver and grader updates" style="width:160px;height:160px;object-fit:contain;"></div>
+                <img src="images/duet.png" alt="DUET framework overview" style="width:160px;height:160px;object-fit:contain;">
+              </div>
+              <script type="text/javascript">
+                function duet_start() {
+                  document.getElementById('duet_image').style.opacity = "1";
+                }
+                function duet_stop() {
+                  document.getElementById('duet_image').style.opacity = "0";
+                }
+              </script>
+            </td>
+            <td style="padding:20px;width:75%;vertical-align:middle">
+              <a href="https://openreview.net/pdf?id=lnSodbrQix">
+                <papertitle>DUET: Co-Evolving Solver and Grader Agents</papertitle>
+              </a>
+              <br>
+              Fengyu Gao, <strong>Sourav Pal</strong>, Austin Z. Henley, Arjun Radhakrishna, Gustavo Soares
+              <br>
+              <br>
+              <em>ICLR</em> 2027
+              <p>As a solver agent improves, its failure modes change, and a fixed grader can become less informative. DUET jointly optimizes a solver agent and a grader agent to improve task execution and evaluation together. Each round selects training tasks adaptively, runs the solver, and collects scores and critiques from the grader. A tool-using update module then revises either the solver or the grader, alternating between them across rounds. Across four agent benchmarks, DUET improves both solver performance and grader agreement and outperforms baselines that optimize the solver with a fixed grader.</p>
+            </td>
+          </tr>
+
       <tr onmouseout="mnemo_stop()" onmouseover="mnemo_start()">
             <td style="padding:20px;width:25%;vertical-align:middle">
               <div class="one">
@@ -140,8 +171,7 @@
               <br>
               <p><a href="https://github.com/vsingh-group/mnemodyn">[Code]</a></p>
               <p></p>
-              <p>We present a dynamical-systems based model for resting-state functional magnetic resonance imaging (rs-fMRI), trained on a dataset of roughly K rs-fMRI sequences covering a wide variety of public and available-by-permission datasets. While most existing proposals use transformer backbones, we utilize multi-resolution temporal modeling of the dynamics across parcellated brain regions. We show that MnemoDyn is compute efficient and generalizes very well across diverse populations and scanning protocols. When benchmarked against current state-of-the-art transformer-based approaches, MnemoDyn consistently delivers superior reconstruction quality. Overall, we find that with such large-scale pre-training on (non-proprietary) rs-fMRI datasets, we get a highly performant model for various downstream tasks. Our results also provide evidence of the efficacy of the model on small sample size studies which has implications for neuroimaging studies at large 
-                where resting state fMRI is a commonly acquired imaging modality.</p>
+              <p>MnemoDyn learns how brain activity changes over time from 40K resting-state fMRI sequences. It models dynamics across brain regions at multiple time scales, capturing both rapid fluctuations and longer patterns of interaction. Experiments show better reconstruction than transformer baselines with efficient training and strong generalization across populations and scanning protocols.</p>
             </td>
           </tr>
           
@@ -174,15 +204,7 @@
               <br>
               <p><a href="https://github.com/sourav-roni/asymptote">[Code]</a></p>
               <p></p>
-              <p>The growing body of work on Physics-Informed Neural Networks (PINNs) seeks to use machine learning strategies to improve methods for solution discovery 
-                of Partial Differential Equations (PDEs). While classical solvers may remain the preferred tool of choice in the short-term, PINNs can be viewed as complementary. 
-                The expectation is that in some specific use cases, they can even be effective, standalone. A key step in training PINNs is selecting domain points
-                for loss evaluation, where Monte Carlo sampling remains the dominant but often suboptimal in low dimension settings, common in physics. 
-                We leverage recent advances in asymptotic expansions of quadrature nodes and weights (for weight functions belonging to the modified Gauss-Jacobi family)
-                together with suitable adjustments for parameterization towards a data-driven framework for learnable quadrature rules. 
-                A direct benefit is a performance improvement of PINNs, relative to existing alternatives, on a wide range of problems  studied in the literature. 
-                Beyond finding a standard solution for an instance of a single PDE, our construction enables learning rules to predict solutions for a given family
-                of PDEs via hyper-networks, a useful capability for PINNs.</p>
+              <p>Physics-informed neural networks need to select points where they measure how well a solution satisfies a differential equation. LearnQuad learns quadrature rules that choose these points and their weights during training. This gives the model a data-driven way to allocate its evaluation effort. The learned rules improve solution accuracy across a range of problems and can generalize to families of equations.</p>
             </td>
           </tr>
 
@@ -215,25 +237,7 @@
               <br>
               <p><a href="https://github.com/vsingh-group/oinr">[Code]</a></p>
               <p></p>
-              <p>The idea of representing a signal as the weights of
-                a neural network, called Implicit Neural Representations (INRs), has led to exciting implications for
-                compression, view synthesis and 3D volumetric
-                data understanding. One problem in this setting
-                pertains to the use of INRs for downstream processing tasks. Despite some conceptual results,
-                this remains challenging because the INR for a
-                given image/signal often exists in isolation. What
-                does the neighborhood around a given INR correspond to? Based on this question, we offer
-                an operator theoretic reformulation of the INR
-                model, which we call Operator INR (or O-INR).
-                At a high level, instead of mapping positional encodings to a signal, O-INR maps one function
-                space to another function space. A practical form
-                of this general casting is obtained by appealing
-                to Integral Transforms. The resultant model does
-                not need multi-layer perceptrons (MLPs), used in
-                most existing INR models - we show that convolutions are sufficient and offer benefits including
-                numerically stable behavior. We show that O-INR
-                can easily handle most problem settings in the
-                literature, and offers a similar performance profile as baselines. These benefits come with minimal, if any, compromise.</p>
+              <p>Implicit neural representations encode signals such as images in network weights. OINR learns an operator between functions, using integral transforms and convolutions to represent and process signals. This formulation makes it possible to reason about transformations of representations across signals. It achieves comparable performance to existing methods while offering numerically stable behavior.</p>
             </td>
           </tr>
 
@@ -266,36 +270,7 @@
               <br>
               <p><a href="https://github.com/sourav-roni/BCR-DE">[Code]</a></p>
               <p></p>
-              <p>Neural Controlled Differential equations (NCDE)
-                    are a powerful mechanism to model the dynamics
-                    in temporal sequences, e.g., applications involving
-                    physiological measures, where apart from the
-                    initial condition, the dynamics also depend on
-                    subsequent measures or even a different “control”
-                    sequence. But NCDEs do not scale well to longer
-                    sequences. Existing strategies adapt rough path
-                    theory, and instead model the dynamics over summaries
-                    known as log signatures. While rigorous
-                    and elegant, invertibility of these summaries is
-                    difficult, and limits the scope of problems where
-                    these ideas can offer strong benefits (reconstruction,
-                    generative modeling). For tasks where it is
-                    sensible to assume that the (long) sequences in
-                    the training data are a fixed length of temporal
-                    measurements – this assumption holds in most experiments
-                    tackled in the literature – we describe
-                    an efficient simplification. First, we recast the
-                    regression/classification task as an integral transform.
-                    We then show how restricting the class of
-                    operators (permissible in the integral transform),
-                    allows the use of a known algorithm that leverages
-                    non-standard Wavelets to decompose the operator.
-                    Thereby, our task (learning the operator) radically
-                    simplifies. A neural variant of this idea yields consistent
-                    improvements across a wide gamut of use
-                    cases tackled in existing works. We also describe
-                    a novel application on modeling tasks involving
-                    coupled differential equations.</p>
+              <p>Neural controlled differential equations model how signals evolve over time, but can be costly on long sequences. BCR-DE reformulates the task as an integral transform and uses non-standard wavelets to simplify learning the operator. The wavelet decomposition helps organize the computation across time scales. The neural variant improves performance across sequence modeling tasks and also supports modeling coupled differential equations.</p>
             </td>
           </tr>
           
@@ -490,7 +465,7 @@
           <tr>
             <td>
               <heading>Reviewer:</heading>
-              ICML 24, NeurIPS 23, ICML 22, CVPR 22, WACV 22
+              ICML 2027, ICLR 2027, ICLR 2026, NeurIPS 2025, ICML 2025, ICLR 2025, NeurIPS 2024, ICML 2024, ICLR 2024, NeurIPS 2023, ICML 2022, CVPR 2022, WACV 2022
             </td>
           </tr>
         </tbody></table>
